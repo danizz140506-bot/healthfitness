@@ -1,0 +1,379 @@
+/*=====================================================================================
+    GLOBAL FONT & RESET
+=====================================================================================*/
+html {
+    scroll-behavior: smooth;
+}
+
+.logo,
+.health-text,
+.fitness-text,
+h1 {
+    font-family: 'Anton', sans-serif;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+* {
+    transition: 0.25s ease;
+}
+
+/*=====================================================================================
+    NAVBAR
+=====================================================================================*/
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 40px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar .logo {
+    font-size: 26px;
+    display: flex;
+}
+
+.nav-links a {
+    margin-left: 28px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: red;
+    bottom: -4px;
+    left: 0;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+/*=====================================================================================
+    HERO SECTION
+=====================================================================================*/
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 60px;
+    gap: 40px;
+}
+
+.hero-left {
+    width: 50%;
+    max-width: 600px;
+}
+
+/* RED ACCENT LINE */
+.hero-left h4 {
+    color: red;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-left h1 {
+    font-size: 78px;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.hero-left p {
+    max-width: 550px;
+    line-height: 1.55;
+    margin-bottom: 25px;
+}
+
+/* HERO BULLETS */
+.hero-bullets {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 45px;
+    margin: 25px 0;
+}
+
+.hero-bullets li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 15px;
+    color: #ddd;
+}
+
+.hero-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background: red;
+    border-radius: 50%;
+}
+
+/* BUTTON STYLE */
+.btn {
+    background: red;
+    color: #fff;
+    padding: 15px 32px;
+    border-radius: 6px;
+    font-size: 16px;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.35);
+}
+
+.btn:hover {
+    background: #ff3333;
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.6);
+}
+
+.hero-right {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-right img {
+    width: 100%;
+    max-width: 780px;       /* bigger hero image */
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/*=====================================================================================
+    LOGO STYLE
+=====================================================================================*/
+.health-text {
+    color: #b51515;
+    letter-spacing: 1px;
+    text-shadow: 0 0 4px rgba(100, 0, 0, 0.25);
+}
+
+.fitness-text {
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/*=====================================================================================
+    SECTION TITLES
+=====================================================================================*/
+
+.about h2,
+.gallery h2,
+.contact h2 {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.about h2::after,
+.gallery h2::after,
+.contact h2::after {
+    content: "";
+    width: 90px;
+    height: 4px;
+    background: red;
+    display: block;
+    margin: 8px auto 0;
+    border-radius: 8px;
+}
+
+/*=====================================================================================
+    ABOUT SECTION
+=====================================================================================*/
+
+.about {
+    background: #111;
+    padding: 70px 40px;
+    margin-top: 40px;
+}
+
+.about-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 34px;
+    justify-content: center;
+}
+
+.card {
+    background: #0e0e0e;
+    border-radius: 14px;
+    padding: 22px;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/*=====================================================================================
+    GALLERY (4 COLUMNS DESKTOP)
+=====================================================================================*/
+
+.gallery {
+    padding: 70px 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 🔥 4 columns */
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.4);
+}
+
+/*=====================================================================================
+    CONTACT
+=====================================================================================*/
+
+.contact {
+    background: #111;
+    padding: 70px 40px;
+    margin-top: 40px;
+}
+
+.contact-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.map {
+    flex: 1.5;
+    min-width: 300px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.25);
+}
+
+/*=====================================================================================
+    FOOTER
+=====================================================================================*/
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    margin-top: 50px;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/*=====================================================================================
+    MOBILE RESPONSIVE FIXES
+=====================================================================================*/
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .hero-left {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-right {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-right img {
+        max-width: 100%;
+    }
+
+    .hero-left h1 {
+        font-size: 48px;
+    }
+
+    .about-cards {
+        flex-direction: column;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid img {
+        height: 220px;
+    }
+
+    .map iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-left h1 {
+        font-size: 36px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid img {
+        height: 240px;
+    }
+}
